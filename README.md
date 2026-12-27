@@ -8,94 +8,6 @@ Live: [urban-quiet.vercel.app](https://urban-quiet.vercel.app)
 
 ---
 
-## Architecture diagram
-
-```mermaid
-flowchart TD
-
-subgraph group_recording["Recording"]
-  node_record_page["Record page<br/>[page.tsx]"]
-  node_record_button["Record button<br/>[RecordButton.tsx]"]
-  node_audio_capture["Audio capture<br/>[audio.ts]"]
-  node_loudness_scoring["Loudness scoring<br/>[loudness.ts]"]
-  node_yamnet_classifier["YAMNet classifier<br/>[yamnet.ts]"]
-end
-
-subgraph group_location["Location"]
-  node_geolocation["Geolocation<br/>[geolocation.ts]"]
-  node_location_picker["Location picker<br/>[LocationPicker.tsx]"]
-end
-
-subgraph group_map_and_insights["Map and insights"]
-  node_map_page["Map page<br/>[page.tsx]"]
-  node_noise_map["Noise map<br/>[NoiseMap.tsx]"]
-  node_map_filters["Map filters<br/>[MapFilters.tsx]"]
-  node_insights_page["Insights page<br/>[page.tsx]"]
-  node_quiet_zone_computation["Quiet zone computation<br/>[zones.ts]"]
-  node_time_baseline["Time baseline<br/>[timeBaseline.ts]"]
-end
-
-subgraph group_data["Data"]
-  node_supabase_client["Supabase client<br/>[supabase.ts]"]
-end
-
-subgraph group_shell["Shell"]
-  node_app_layout["App layout<br/>[layout.tsx]"]
-  node_navbar["Navbar<br/>[Navbar.tsx]"]
-  node_home_page["Home page<br/>[page.tsx]"]
-end
-
-node_record_page -->|"starts recording"| node_record_button
-node_record_button -->|"captures audio"| node_audio_capture
-node_record_page -->|"scores loudness"| node_loudness_scoring
-node_record_page -->|"classifies sound"| node_yamnet_classifier
-node_record_page -->|"resolves position"| node_geolocation
-node_record_page -->|"saves sample"| node_supabase_client
-node_map_page -->|"renders map"| node_noise_map
-node_map_page -->|"filters samples"| node_map_filters
-node_map_page -->|"computes zones"| node_quiet_zone_computation
-node_map_page -->|"loads samples"| node_supabase_client
-node_insights_page -->|"computes zones"| node_quiet_zone_computation
-node_insights_page -.->|"compares baseline"| node_time_baseline
-node_insights_page -->|"loads samples"| node_supabase_client
-node_noise_map -.->|"picks location"| node_location_picker
-node_app_layout -->|"renders navigation"| node_navbar
-node_home_page -.->|"links to map"| node_map_page
-
-click node_record_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/record/page.tsx"
-click node_record_button "https://github.com/aaravhmodi/urban-quiet/blob/main/components/audio/RecordButton.tsx"
-click node_audio_capture "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/audio.ts"
-click node_loudness_scoring "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/loudness.ts"
-click node_yamnet_classifier "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/yamnet.ts"
-click node_geolocation "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/geolocation.ts"
-click node_location_picker "https://github.com/aaravhmodi/urban-quiet/blob/main/components/map/LocationPicker.tsx"
-click node_map_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/map/page.tsx"
-click node_noise_map "https://github.com/aaravhmodi/urban-quiet/blob/main/components/map/NoiseMap.tsx"
-click node_map_filters "https://github.com/aaravhmodi/urban-quiet/blob/main/components/map/MapFilters.tsx"
-click node_insights_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/insights/page.tsx"
-click node_quiet_zone_computation "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/zones.ts"
-click node_time_baseline "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/timeBaseline.ts"
-click node_supabase_client "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/supabase.ts"
-click node_app_layout "https://github.com/aaravhmodi/urban-quiet/blob/main/app/layout.tsx"
-click node_navbar "https://github.com/aaravhmodi/urban-quiet/blob/main/components/Navbar.tsx"
-click node_home_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/page.tsx"
-
-classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
-classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
-classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
-classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
-classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
-classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
-classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
-class node_record_page,node_record_button,node_audio_capture,node_loudness_scoring,node_yamnet_classifier toneBlue
-class node_geolocation,node_location_picker toneAmber
-class node_map_page,node_noise_map,node_map_filters,node_insights_page,node_quiet_zone_computation,node_time_baseline toneMint
-class node_supabase_client toneRose
-class node_app_layout,node_navbar,node_home_page toneIndigo
-```
-
-Drawn from the code by [GitDiagram](https://gitdiagram.com/aaravhmodi/urban-quiet), where you can explore it.
-
 ## What it does
 
 1. **Record** — Press record on your phone. The app captures 5–10 seconds of ambient sound using your microphone.
@@ -238,3 +150,90 @@ This is a relative estimate, not a calibrated decibel reading. Results vary by d
 ---
 
 Built by [Aarav Modi](https://github.com/aaravhmodi) · Systems Design Engineering, University of Waterloo
+
+<!-- architecture-diagram -->
+### Architecture diagram
+
+```mermaid
+flowchart TD
+
+subgraph group_recording["Recording"]
+  node_record_page["Record page<br/>[page.tsx]"]
+  node_record_button["Record button<br/>[RecordButton.tsx]"]
+  node_audio_capture["Audio capture<br/>[audio.ts]"]
+  node_loudness_scoring["Loudness scoring<br/>[loudness.ts]"]
+  node_yamnet_classifier["YAMNet classifier<br/>[yamnet.ts]"]
+end
+
+subgraph group_location["Location"]
+  node_geolocation["Geolocation<br/>[geolocation.ts]"]
+  node_location_picker["Location picker<br/>[LocationPicker.tsx]"]
+end
+
+subgraph group_map_and_insights["Map and insights"]
+  node_map_page["Map page<br/>[page.tsx]"]
+  node_noise_map["Noise map<br/>[NoiseMap.tsx]"]
+  node_map_filters["Map filters<br/>[MapFilters.tsx]"]
+  node_insights_page["Insights page<br/>[page.tsx]"]
+  node_quiet_zone_computation["Quiet zone computation<br/>[zones.ts]"]
+  node_time_baseline["Time baseline<br/>[timeBaseline.ts]"]
+end
+
+subgraph group_data["Data"]
+  node_supabase_client["Supabase client<br/>[supabase.ts]"]
+end
+
+subgraph group_shell["Shell"]
+  node_app_layout["App layout<br/>[layout.tsx]"]
+  node_navbar["Navbar<br/>[Navbar.tsx]"]
+  node_home_page["Home page<br/>[page.tsx]"]
+end
+
+node_record_page -->|"starts recording"| node_record_button
+node_record_button -->|"captures audio"| node_audio_capture
+node_record_page -->|"scores loudness"| node_loudness_scoring
+node_record_page -->|"classifies sound"| node_yamnet_classifier
+node_record_page -->|"resolves position"| node_geolocation
+node_record_page -->|"saves sample"| node_supabase_client
+node_map_page -->|"renders map"| node_noise_map
+node_map_page -->|"filters samples"| node_map_filters
+node_map_page -->|"computes zones"| node_quiet_zone_computation
+node_map_page -->|"loads samples"| node_supabase_client
+node_insights_page -->|"computes zones"| node_quiet_zone_computation
+node_insights_page -.->|"compares baseline"| node_time_baseline
+node_insights_page -->|"loads samples"| node_supabase_client
+node_noise_map -.->|"picks location"| node_location_picker
+node_app_layout -->|"renders navigation"| node_navbar
+node_home_page -.->|"links to map"| node_map_page
+
+click node_record_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/record/page.tsx"
+click node_record_button "https://github.com/aaravhmodi/urban-quiet/blob/main/components/audio/RecordButton.tsx"
+click node_audio_capture "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/audio.ts"
+click node_loudness_scoring "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/loudness.ts"
+click node_yamnet_classifier "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/yamnet.ts"
+click node_geolocation "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/geolocation.ts"
+click node_location_picker "https://github.com/aaravhmodi/urban-quiet/blob/main/components/map/LocationPicker.tsx"
+click node_map_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/map/page.tsx"
+click node_noise_map "https://github.com/aaravhmodi/urban-quiet/blob/main/components/map/NoiseMap.tsx"
+click node_map_filters "https://github.com/aaravhmodi/urban-quiet/blob/main/components/map/MapFilters.tsx"
+click node_insights_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/insights/page.tsx"
+click node_quiet_zone_computation "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/zones.ts"
+click node_time_baseline "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/timeBaseline.ts"
+click node_supabase_client "https://github.com/aaravhmodi/urban-quiet/blob/main/lib/supabase.ts"
+click node_app_layout "https://github.com/aaravhmodi/urban-quiet/blob/main/app/layout.tsx"
+click node_navbar "https://github.com/aaravhmodi/urban-quiet/blob/main/components/Navbar.tsx"
+click node_home_page "https://github.com/aaravhmodi/urban-quiet/blob/main/app/page.tsx"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_record_page,node_record_button,node_audio_capture,node_loudness_scoring,node_yamnet_classifier toneBlue
+class node_geolocation,node_location_picker toneAmber
+class node_map_page,node_noise_map,node_map_filters,node_insights_page,node_quiet_zone_computation,node_time_baseline toneMint
+class node_supabase_client toneRose
+class node_app_layout,node_navbar,node_home_page toneIndigo
+```
